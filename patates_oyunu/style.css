@@ -1,0 +1,262 @@
+/* Genel Ayarlar */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('patatesler/arka_plan.gif');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    flex-direction: column;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+/* Tüm Ekranlar */
+#ana-menu-ekrani, #oyun-ekrani, #ayarlar-ekrani, #hakkinda-ekrani {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    text-align: center;
+}
+
+/* Ana Menü */
+#ana-menu-dis {
+    padding: 40px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 1s ease-in-out;
+}
+
+#oyun-baslik {
+    font-size: 5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+    animation: slideInFromTop 1s ease-in-out;
+}
+
+#ana-menu-icerik {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-buton {
+    padding: 18px 40px;
+    font-size: 1.5em;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #4CAF50;
+    color: white;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.menu-buton:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+.menu-buton:active {
+    transform: scale(0.95);
+}
+
+/* Genel Buton Stili (oyun içi) */
+.buton {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #4CAF50;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.buton:hover {
+    background-color: #45a049;
+}
+
+.buton:disabled {
+    background-color: #666;
+    cursor: not-allowed;
+}
+
+/* Diğer CSS Kodları */
+#patates {
+    width: 300px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+#patates:active {
+    transform: scale(0.95);
+}
+
+.kostum-resmi {
+    width: 60px;
+    margin: 5px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    transition: border-color 0.3s, opacity 0.3s;
+}
+
+.kostum-resmi.secili {
+    border-color: #4CAF50;
+}
+
+#oyun-arayuzu {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 90%;
+    max-width: 1200px;
+    position: relative;
+}
+
+#oyun-merkezi {
+    flex-grow: 1;
+    text-align: center;
+    margin: 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#sayac {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+#autoclicker-container {
+    width: 300px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Yükseltme Menüsü */
+#yukseltme-container {
+    width: 300px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#kostumler-menusu {
+    width: 250px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    top: 20px;
+    left: 5px; /* Kostüm menüsünü biraz daha sola kaydırır */
+}
+
+#kostum-menusu-baslik {
+    cursor: pointer;
+    margin: 0;
+    padding-bottom: 5px;
+    user-select: none;
+}
+
+#kostumler-icerik {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#ayarlar-ekrani, #hakkinda-ekrani {
+    padding: 40px;
+    border-radius: 15px;
+}
+
+/* Müzik Butonu Konumu */
+#muzik-kontrol-butonu {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInFromTop {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Mobil Optimizasyon */
+@media (max-width: 768px) {
+    #oyun-arayuzu {
+        flex-direction: column; /* Menüleri alt alta sırala */
+        align-items: center;
+        width: 100%;
+    }
+
+    #oyun-merkezi,
+    #autoclicker-container,
+    #yukseltme-container,
+    #kostumler-menusu {
+        width: 90%;
+        margin-top: 20px;
+        position: static; /* Sabit konumlandırmayı kaldır */
+        left: auto;
+        top: auto;
+    }
+
+    #patates {
+        width: 200px; /* Patatesi küçült */
+    }
+
+    #sayac {
+        font-size: 2em; /* Sayacı küçült */
+    }
+
+    .buton {
+        width: 90%; /* Butonları tam genişlik yap */
+    }
+
+    #muzik-kontrol-butonu,
+    #geri-don-butonu {
+        position: static;
+        margin: 10px;
+        width: 40px;
+    }
+}
